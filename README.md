@@ -14,7 +14,7 @@ Se implementa el **orden tecnico correcto**: MLflow inicia antes de entrenar par
 ## Arquitectura
 
 ```text
-Ejercicio_uno/
+mlops-ejercicio1-nyc-taxi/
 |-- main.py                  # Ejecuta el pipeline una sola vez
 |-- deploy.py                # Crea deployment programado en Prefect
 |-- src/
@@ -86,6 +86,25 @@ Luego abrir:
 
 `http://127.0.0.1:5000`
 
+Si tambien quieres la interfaz de Prefect:
+
+```bash
+uv run prefect server start
+```
+
+Luego abrir:
+
+`http://127.0.0.1:4200`
+
+## Troubleshooting rapido
+
+- `ERR_CONNECTION_REFUSED` en `127.0.0.1`:
+  la UI no esta levantada. Ejecuta `uv run mlflow ui` para MLflow o `uv run prefect server start` para Prefect.
+- Warning `VIRTUAL_ENV ... does not match the project environment path .venv`:
+  estas en un entorno virtual de otra carpeta. Haz `deactivate`, entra al proyecto actual y activa `.\.venv\Scripts\Activate.ps1`.
+- Primera corrida tarda mas:
+  es normal por descarga de datos e importacion inicial de dependencias.
+
 ## Notas de evaluacion academica
 
 - Se uso una sola fuente mensual y split 80/20 para que el experimento sea reproducible.
@@ -98,7 +117,4 @@ Sugerencia de nombre de repositorio:
 
 - `nyc-taxi-mlops-academic`
 - alternativa en espanol: `mlops-ejercicio1-nyc-taxi`
-
-No es obligatorio renombrar la carpeta local `Ejercicio_uno` para subir a GitHub.  
-Puedes mantener el nombre local y crear el repositorio remoto con el nombre que prefieras.
 
