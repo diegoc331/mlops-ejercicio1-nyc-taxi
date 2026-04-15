@@ -59,9 +59,7 @@ cd D:\Diego\projects\mlops_udem\mlops-ejercicio1-nyc-taxi
 3. Crear el entorno virtual local del proyecto:
 
 ```powershell
-uv venv
-```
-
+uv ve
 4. Instalar dependencias desde `pyproject.toml` y `uv.lock`:
 
 ```powershell
@@ -106,19 +104,19 @@ Iniciar interfaz de MLflow:
 
 Ejecutar en una terminal dedicada (Terminal A):
 
-```bash
-uv run mlflow ui
+```powershell
+uv run mlflow ui --workers 1
 ```
 
-Luego abrir:
+Luego abrir en el navegador:
 
 `http://127.0.0.1:5000`
 
-Si tambien quieres la interfaz de Prefect:
+Si también quieres la interfaz de Prefect:
 
 Ejecutar en otra terminal distinta (Terminal B):
 
-```bash
+```powershell
 uv run prefect server start
 ```
 
@@ -128,12 +126,12 @@ Luego abrir:
 
 ## Troubleshooting rapido
 
-- `ERR_CONNECTION_REFUSED` en `127.0.0.1`:
-  la UI no esta levantada. Ejecuta `uv run mlflow ui` para MLflow o `uv run prefect server start` para Prefect.
-- Warning `VIRTUAL_ENV ... does not match the project environment path .venv`:
-  estas en un entorno virtual de otra carpeta. Haz `deactivate`, entra al proyecto actual y activa `.\.venv\Scripts\Activate.ps1`.
-- Primera corrida tarda mas:
-  es normal por descarga de datos e importacion inicial de dependencias.
+### Problemas comunes
+
+- Si ves un error relacionado con `OSError: [WinError 10022]` al iniciar MLflow, asegúrate de usar el comando con `--workers 1` en Windows.
+- Si ves `ERR_CONNECTION_REFUSED` en `127.0.0.1`, la UI no está levantada. Ejecuta `uv run mlflow ui --workers 1` para MLflow o `uv run prefect server start` para Prefect.
+- Si aparece el warning `VIRTUAL_ENV ... does not match the project environment path .venv`, estás en un entorno virtual de otra carpeta. Haz `deactivate`, entra al proyecto actual y activa `.\.venv\Scripts\Activate.ps1`.
+- La primera corrida puede tardar más por descarga de datos e importación inicial de dependencias.
 
 ## Notas de evaluacion academica
 
