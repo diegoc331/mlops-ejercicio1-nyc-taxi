@@ -15,16 +15,16 @@ Se implementa el **orden tecnico correcto**: MLflow inicia antes de entrenar par
 
 ```text
 mlops-ejercicio1-nyc-taxi/
-|-- main.py                  # Ejecuta el pipeline una sola vez
-|-- deploy.py                # Crea deployment programado en Prefect
-|-- src/
-|   |-- config.py            # Configuracion central del proyecto
-|   |-- data.py              # Descarga, validacion y split temporal
-|   |-- features.py          # Feature engineering con DictVectorizer
-|   |-- modeling.py          # Optuna + XGBoost + MLflow
-|   `-- pipeline.py          # Flow principal de Prefect
-|-- .env.example             # Variables de entorno del proyecto
-`-- pyproject.toml           # Dependencias con uv
+|-- main.py                  # Entrypoint de ejecucion unica; se usa para pruebas, laboratorio y corridas manuales sin scheduler.
+|-- deploy.py                # Entrypoint de orquestacion programada; publica el flow en Prefect con cron para automatizar reentrenamientos.
+|-- src/                     # Codigo fuente de negocio separado de scripts; mejora mantenibilidad, imports limpios y pruebas.
+|   |-- config.py            # Configuracion central (rutas, split, MLflow URI, trials); evita hardcode y facilita reproducibilidad.
+|   |-- data.py              # Ingesta + validacion + split temporal; encapsula la preparacion de datos en tareas reutilizables.
+|   |-- features.py          # Construccion de matrices con DictVectorizer; asegura el mismo preprocesamiento en train y validacion.
+|   |-- modeling.py          # Optimizacion (Optuna) y entrenamiento final (XGBoost) con registro en MLflow de params, metricas y artifacts.
+|   `-- pipeline.py          # Flow principal que conecta todo en orden tecnico correcto: datos -> features -> optimize -> train.
+|-- .env.example             # Plantilla de variables de entorno; documenta configuracion local sin exponer secretos.
+`-- pyproject.toml           # Manifiesto del proyecto para uv (dependencias, version y metadatos reproducibles).
 ```
 
 ## Por que se uso cada recurso
@@ -42,15 +42,41 @@ mlops-ejercicio1-nyc-taxi/
 - `uv` instalado
 - Conexion a internet para descargar `green_tripdata_2023-01.parquet`
 
-## Instalacion
+## Instalacion (orden cronologico recomendado)
 
-```bash
+1. Asegurar que no quede activo un entorno de otro proyecto:
+
+```powershell
+deactivate
+```
+
+2. Entrar a la raiz del proyecto:
+
+```powershell
+cd D:\Diego\projects\mlops_udem\mlops-ejercicio1-nyc-taxi
+```
+
+3. Crear el entorno virtual local del proyecto:
+
+```powershell
+uv venv
+```
+
+4. Instalar dependencias desde `pyproject.toml` y `uv.lock`:
+
+```powershell
 uv sync
 ```
 
-Opcional (usar archivo de entorno):
+5. Activar el entorno virtual del proyecto:
 
-```bash
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+6. Opcional: crear `.env` desde plantilla:
+
+```powershell
 copy .env.example .env
 ```
 
@@ -78,6 +104,8 @@ Esto levanta un deployment de Prefect con cron definido por `PREFECT_CRON` (por 
 
 Iniciar interfaz de MLflow:
 
+Ejecutar en una terminal dedicada (Terminal A):
+
 ```bash
 uv run mlflow ui
 ```
@@ -87,6 +115,8 @@ Luego abrir:
 `http://127.0.0.1:5000`
 
 Si tambien quieres la interfaz de Prefect:
+
+Ejecutar en otra terminal distinta (Terminal B):
 
 ```bash
 uv run prefect server start
@@ -117,4 +147,3 @@ Sugerencia de nombre de repositorio:
 
 - `nyc-taxi-mlops-academic`
 - alternativa en espanol: `mlops-ejercicio1-nyc-taxi`
-
