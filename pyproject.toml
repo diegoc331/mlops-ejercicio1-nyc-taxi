@@ -1,0 +1,25 @@
+[project]
+name = "nyc-taxi-mlops-academic"
+version = "0.1.0"
+description = "Academic MLOps project with MLflow and Prefect for NYC taxi trip duration prediction."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1.0",
+    "mlflow>=3.2.0",
+    "numpy>=2.3.2",
+    "optuna>=4.4.0",
+    "pandas>=2.3.1",
+    "prefect>=3.4.12",
+    "pyarrow>=21.0.0",
+    "python-dotenv>=1.1.1",
+    "scikit-learn==1.6.1",
+    "xgboost>=3.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.13.0",
+    "pytest>=8.0.0",
+    "pre-commit>=4.0.0",
+]
